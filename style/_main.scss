@@ -1,0 +1,40 @@
+@use 'mixins' as m;
+@use 'placeholders';
+
+.main {
+    
+    width: 100%;
+    height: 100%;
+    .input {
+        width: 100%;
+        height: 100%;
+        &__wrapper {
+            @include m.d-flex(center,center);
+            .wrapper__content {
+                @include m.d-flex(center,center,wrap,row,20px,10px);
+                width: min(100%,600px);
+                &-addTodoInput {
+                    width: 60%;
+                    @extend %size-input
+                }
+    
+                &-todoBtn {
+                    width: 30%;
+                    @extend %size-input
+                }
+
+                &-searchInput {
+                    flex-grow: 1;
+                    @extend %size-input
+                }
+            }
+        }
+    }
+
+    .todoContainer {
+
+        .todoContainer__content {
+
+        }
+    }
+}

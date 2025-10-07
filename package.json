@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "sass": "^1.93.2"
+  },
+  "name": "todoapp",
+  "version": "1.0.0",
+  "description": "Todo app witch ООП",
+  "source": "index.html",
+  "devDependencies": {},
+  "scripts": {
+    "sass:watch": "sass --style=expanded --watch style:public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrPochiTo/Todo-App.git"
+  },
+  "author": "Dmitriy Pochivalov",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/MrPochiTo/Todo-App/issues"
+  },
+  "homepage": "https://github.com/MrPochiTo/Todo-App#readme"
+}

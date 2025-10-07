@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./public/index.css">
+    <script type="module" defer src="./script/script.js"></script>
+    <title>Todo APP</title>
+</head>
+<body>
+</body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <h1 class="header__content-title">TODO APP</h1>
+                <div class="header__content-switch-btn"></div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main">
+        <section class="input">
+            <div class="container">
+                <div class="input__wrapper">
+                    <div class="wrapper__content">
+                        <button class="wrapper__content-todoBtn" type="button" data-add-todo-btn>Добавить задачу</button>
+                        <input class="wrapper__content-addTodoInput" type="text" placeholder="Опишите задачу"  data-add-todo-input>
+                        <input class="wrapper__content-searchInput" type="text" placeholder="Поиск по названию" data-search-todo-input> 
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="todoContainer">
+            <div class="container">
+                <div class="todoContainer__content" data-todo-container></div>
+            </div>
+        </section>
+    </main>
+</html>
