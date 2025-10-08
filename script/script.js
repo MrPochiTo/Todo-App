@@ -118,6 +118,10 @@ class TodoApp {
             const searchValue = e.target.value.toLowerCase();
             this.filterListAndRender(searchValue)
     })
+        this.todoBtn.addEventListener('click', () => {
+            this.addTodo(this.todoInput.value)
+            this.todoInput.value = '';
+        })
     }
 
     render() {
