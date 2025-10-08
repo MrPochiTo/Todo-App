@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./public/index.css">
     <script type="module" defer src="./script/script.js"></script>
+    <script type="module" defer src="./script/utils.js"></script>
     <title>Todo APP</title>
 </head>
 <body>
@@ -13,7 +14,7 @@
         <div class="container">
             <div class="header__content">
                 <h1 class="header__content-title">TODO APP</h1>
-                <div class="header__content-switch-btn"></div>
+                <div class="header__content-switch-btn" data-switch-todo-mode=></div>
             </div>
         </div>
     </header>
@@ -23,8 +24,8 @@
             <div class="container">
                 <div class="input__wrapper">
                     <div class="wrapper__content">
-                        <button class="wrapper__content-todoBtn" type="button" data-add-todo-btn>Добавить задачу</button>
                         <input class="wrapper__content-addTodoInput" type="text" placeholder="Опишите задачу"  data-add-todo-input>
+                        <button class="wrapper__content-todoBtn" type="button" data-add-todo-btn>Добавить задачу</button>
                         <input class="wrapper__content-searchInput" type="text" placeholder="Поиск по названию" data-search-todo-input> 
                     </div>
                 </div>
@@ -36,4 +37,15 @@
             </div>
         </section>
     </main>
+
+    <template data-todo-template>
+        <div class="todo__content">
+            <input type="checkbox" class="todo__content-checkbox" data-todo-checkbox>
+            <div class="todo__content-info content__info">
+                <p class="content__info-text" data-todo-text>go to jym</p>
+                <span class="content__info-date" data-todo-date>03-10-24</span>
+            </div>
+            <button class="todo__content-btn" remove-todo-btn>X</button>
+        </div>
+    </template>
 </html>
