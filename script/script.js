@@ -1,6 +1,4 @@
 import {getDateRepresente } from "./utils.js";
-
-
 class LocalStorage{
     #keyName;
     constructor(keyName) {
@@ -19,6 +17,8 @@ class LocalStorage{
 class SwitchClass {
 
     constructor() {
+        this.todoAppItem = new TodoApp();
+        this.todoTemplateItem = new TodoTemplate();
         this.switchBtn = document.querySelector('[data-switch-todo-mode]')
         this.clickEventForSwitchBtn()
     }
@@ -27,51 +27,46 @@ class SwitchClass {
         this.switchBtn.addEventListener('click',() => this.switchBackgroundColor())
     }
     switchBackgroundColor () {
-        this.switchBtn.classList.toggle("header__content-switch-btn-on");
+        this.switchBtn.classList.toggle("header__content-switch-btn-on");   
+        this.todoAppItem.todoContainer.classList.toggle('light-style')
+        this.todoAppItem.todoBtn.classList.toggle('light-style');
+        this.todoAppItem.todoInput.classList.toggle('light-style')
+        this.todoAppItem.todoSearch.classList.toggle('light-style')
         document.body.classList.toggle('body-black');
+
     }
 }
 class TodoTemplate {
-    constructor(todo, renderFunc) {
-        this.todoStorage = new LocalStorage('todos');
-        this.todoList = this.todoStorage.getItem();
-        this.todoItem = todo;
+    constructor(eventForCheckBox,eventForRemoveBtn) {
         this.todoTemplate = document.querySelector('[data-todo-template]')
         this.todoElement = document.importNode(this.todoTemplate.content, true)
         this.checkbox = this.todoElement.querySelector('[data-todo-checkbox');
-        this.checkbox.checked = todo.completed;
         this.todoText = this.todoElement.querySelector('[data-todo-text]');
-        this.todoText.textContent = todo.text;
         this.todoDate = this.todoElement.querySelector('[data-todo-date]');
-        this.todoDate.textContent = todo.date;
-        this.removeTodoBtn = this.todoElement.querySelector('[remove-todo-btn]');
-        this.removeTodoBtn.disabled = !todo.completed;
-        this.render = renderFunc;
+        this.removeTodoBtn = this.todoElement.querySelector('[data-remove-todo-btn]');
+        this.logicForCheckBox = eventForCheckBox;
+        this.logicForRemoveBtn = eventForRemoveBtn;
         this.bindEvents()
     }
+    
+    addContentForTemplate(todo) {
+        this.todoItem = todo;
+        this.checkbox.checked = todo.completed;
+        this.todoText.textContent = todo.text;
+        this.todoDate.textContent = todo.date;
+        this.removeTodoBtn.disabled = !todo.completed;
+    }
 
-    bindEvents() {
-        this.checkbox.addEventListener('change', (e) => {
-            this.todoList = this.todoList.map((t) => {
-                if(t.id === this.todoItem.id ) {
-                    t.completed = e.target.checked
-                }
-                return t
-            })
-            this.todoStorage.setItem(this.todoList)
-            this.render()
+    bindEvents(){
+        this.checkbox.addEventListener('change', () => {
+            this.logicForCheckBox(this.todoItem)
         })
 
-        this.removeTodoBtn.addEventListener('click', (e) => {
-            this.todoList = this.todoList.filter((t) => {
-                if(t.id !== this.todoItem.id ) {
-                    return t
-                }
-            })
-            this.todoStorage.setItem(this.todoList)
-            this.render()
+        this.removeTodoBtn.addEventListener('click', () => {
+            this.logicForRemoveBtn(this.todoItem)
         })
     }
+
 }
 class Item {
     constructor(id,text,date) {
@@ -116,7 +111,7 @@ class TodoApp {
 
         this.todoSearch.addEventListener('input', (e) => {
             const searchValue = e.target.value.toLowerCase();
-            this.filterListAndRender(searchValue)
+            this.checkMethod(searchValue)
     })
         this.todoBtn.addEventListener('click', () => {
             this.addTodo(this.todoInput.value)
@@ -128,9 +123,31 @@ class TodoApp {
         this.todoContainer.innerHTML = ''
         this.todoList = this.todoStorage.getItem();
         this.todoList.forEach(todo => {
-            const template = new TodoTemplate(todo,this.render.bind(this))
+            const template = new TodoTemplate(this.logicForCheckBox.bind(this),this.logicForRemoveBtn.bind(this))
+            template.addContentForTemplate(todo)
             this.todoContainer.append(template.todoElement);
         })
+    }
+
+    logicForCheckBox(todoItem) {
+        this.todoList = this.todoList.map((t) => {
+                if(t.id === todoItem.id ) {
+                    t.completed = !t.completed
+                }
+                return t
+            })
+        this.todoStorage.setItem(this.todoList)
+        this.checkMethod(this.todoSearch.value)
+    }
+
+    logicForRemoveBtn(todoItem) {
+        this.todoList = this.todoList.filter((t) => {
+                if(t.id !== todoItem.id ) {
+                    return t
+                }
+            })
+        this.todoStorage.setItem(this.todoList)
+        this.checkMethod(this.todoSearch.value)
     }
 
     filterListAndRender(searchValue) {
@@ -139,19 +156,27 @@ class TodoApp {
     }
 
     renderFilterTodos(filterTodoList) {
-    this.todoContainer.innerHTML = '';
+        this.todoContainer.innerHTML = '';
 
-    if(filterTodoList.length === 0) {
-        this.todoContainer.innerHTML = "<h3>Задачи не найдены</h3>"
+        if(filterTodoList.length === 0) {
+            this.todoContainer.innerHTML = "<h3>Задачи не найдены</h3>"
         return;
+        }
+        
+        filterTodoList.forEach((todo) => {
+            const template = new TodoTemplate(this.logicForCheckBox.bind(this),this.logicForRemoveBtn.bind(this))
+            template.addContentForTemplate(todo)
+            this.todoContainer.append(template.todoElement);
+        });
     }
 
-    filterTodoList.forEach((todo,i) => {
-        const template = new TodoTemplate(todo,this.render.bind(this))
-        this.todoContainer.append(template.todoElement);
-    });
-}
-
+    checkMethod(searchValue) {
+        if(this.todoSearch.value.trim()){
+            this.filterListAndRender(searchValue.trim())
+        } else {
+            this.render()
+        }
+    }
 }
 
 new SwitchClass()

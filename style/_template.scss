@@ -45,15 +45,20 @@
             }
         
         .todo__content-btn {
+            color: black;
             aspect-ratio: 1;
             background:none;
             border: 1px solid black;
             border-radius: 50%;
             cursor: pointer;
     
+            &:has(.light-sytle){
+                color:white
+            }
             &:disabled {
                 background-color: none;
                 cursor: not-allowed;
             }
         }
+
 }
